@@ -1,0 +1,16 @@
+.text-center {
+  text-align: center;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.text-center a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.text-center a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,49 @@
+<div class="tour-list-container">
+  <div class="header">
+    <h1>Explore Australian Tours</h1>
+    <p>Discover amazing destinations across Australia</p>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <p>Loading tours...</p>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="tour-grid" *ngIf="!loading && tours.length > 0">
+    <div class="tour-card" *ngFor="let tour of tours" (click)="viewTourDetails(tour.id)">
+      <div class="tour-image" [style.background-image]="'url(' + tour.imageUrl + ')'">
+        <div class="tour-price">${{ tour.price }}</div>
+      </div>
+      <div class="tour-content">
+        <h3>{{ tour.title }}</h3>
+        <p class="destination">
+          📍 {{ tour.destination }}
+        </p>
+        <p class="duration">
+          ⏱️ {{ tour.duration }} days
+        </p>
+        <div class="tour-rating" *ngIf="tour.totalReviews > 0">
+          <span class="stars">
+            <span *ngFor="let star of getStarArray(tour.averageRating)">★</span>
+          </span>
+          <span class="rating-text">
+            {{ tour.averageRating.toFixed(1) }} ({{ tour.totalReviews }} reviews)
+          </span>
+        </div>
+        <div class="tour-footer">
+          <span class="available-slots" [class.low-stock]="tour.availableSlots < 5">
+            {{ tour.availableSlots }} slots available
+          </span>
+          <button class="btn btn-primary">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-tours" *ngIf="!loading && tours.length === 0">
+    <p>No tours available at the moment.</p>
+  </div>
+</div>
